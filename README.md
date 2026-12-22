@@ -47,21 +47,21 @@ $B_k A_k$. Two clients can have very different factors and still change
 their outputs along similar input directions. The **action matrix** measures
 the update in the context of the inputs the layer actually receives.
 
-$$
+```math
 \Sigma_k = \mathbb{E}_k[h h^\top], \qquad
 G_k = B_k A_k \Sigma_k^{1/2}, \qquad
-\|G_k\|_F^2 = \mathbb{E}_k\|B_k A_k h\|_2^2.
-$$
+\lVert G_k \rVert_F^2 = \mathbb{E}_k\lVert B_k A_k h \rVert_2^2.
+```
 
 1. **Calibrate locally.** Estimate the uncentered second moment from valid input positions, apply shrinkage toward a scaled identity, and freeze its square root. Warm up the adapters on the local task.
 2. **Upload a spectrum.** Each client sends the top $s$ right singular vectors of $G_k$, their squared singular values, and the calibration token count. A compact factor with the same right Gram matrix avoids constructing $G_k$ explicitly.
 3. **Compute consensus.** The server trace-normalizes each spectral summary, weights it by the client's token count and returns the leading basis $V$ of the combined operator. A sign flip of a singular vector leaves its contribution unchanged.
 4. **Update locally.** Each client minimizes its task loss plus a soft penalty on action outside the shared subspace.
 
-$$
+```math
 \mathcal{L}_k = \mathcal{L}_{\mathrm{task},k}
-+ \frac{\beta}{2}\left\|G_k(I - VV^\top)\right\|_F^2.
-$$
++ \frac{\beta}{2}\left\lVert G_k(I - VV^\top)\right\rVert_F^2.
+```
 
 The shared rank $s$ controls the size of the message. The local rank
 $r$ controls adapter capacity. A client can share one direction and still
