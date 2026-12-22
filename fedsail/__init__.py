@@ -1,4 +1,4 @@
-"""Anonymous, configuration-free FedSAIL algorithm primitives."""
+"""Core algorithms for input-aware subspace alignment in federated LoRA."""
 
 from .core import (
     action_residual_penalty,

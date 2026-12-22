@@ -5,13 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fedsail-core"
 version = "0.1.0"
-description = "Anonymous core implementation of federated input-aware action-subspace sharing"
+description = "FedSAIL core algorithms for input-aware subspace alignment in federated LoRA"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["torch"]
 
 [project.optional-dependencies]
 test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/EnkiDoctor/FedSAIL"
+Paper = "https://arxiv.org/abs/2609.32485"
 
 [tool.setuptools.packages.find]
 include = ["fedsail*"]
